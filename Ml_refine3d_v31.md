@@ -1,0 +1,25 @@
+
+
+# !xmipp_ml_refine3d (v3.1)
+
+
+## Usage
+
+Separate structurally heterogenous data sets into homogeneous classes by a    multi-reference 3D-angular refinement using a maximum-likelihood(ML) target function.
+
+ __Parameters__
+
+$``:            Metadata or stack with input images       $`--nref &lt;int`1&gt;     $`--ref &lt;reference_file`&gt;     $`--oroot &lt;rootname`ml2d&gt;     $``:            Also check mirror image of each reference       $`--thr &lt;N`1&gt;     $`--iem &lt;blocks`1&gt;     $`--ang &lt;float`10&gt;
+
+_ML additional options:_    $`--eps &lt;float`5e-5&gt;     $`--iter &lt;int`25&gt;     $`--psi_step &lt;float`5.&gt;     $`--noise &lt;float`1&gt;     $`--offset &lt;float`3.&gt;     $`--frac &lt;docfile`&gt;     $`-C &lt;double`1e-12&gt;     $``:            Kick-start the fast algorithm from all-zero offsets       $``:            Do not re-estimate the standard deviation in the pixel noise       $``:            Do not re-estimate the standard deviation in the origin offsets       $``:            Do not re-estimate the model fractions       $`--student &lt;df`6&gt; =:            Use t-distributed instead of Gaussian model for the noise    df` Degrees of freedom for the t-distribution`:            Refined normalization parameters for each particle       $``:            Save memory A(deprecated)      $``:            Save memory B(deprecated)
+
+_Additional options:_    $`--recons &lt;recons_type`wlsART&gt;        where &lt;recons_type&gt; can be:
+
+* 
+  * 
+  *  $``:            Start wlsART reconstructions from all-zero volumes    $`--sym &lt;symfile`c1&gt;  $`--low_pass &lt;freq`-1&gt;  $`--sym_mask &lt;maskfile`&gt;  $`--tilt &lt;min`-91.&gt; &lt;max=91.&gt;  $``:            Randomly perturb reference projection directions
+
+
+## User's comments
+
+

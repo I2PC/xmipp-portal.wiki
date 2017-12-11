@@ -1,0 +1,6 @@
+
+
+
+<sticky>   # XMIPP_STAR_1 * # data_one loop_ _X  _Y     1.000000     2.000000     3.000000     4.000000 data_two loop_ _X  _Y     1.000000     2.000000     3.000000     4.000000 data_three loop_  _X  _Y     1.000000     2.000000     3.000000     4.000000
+
+ </sticky>
