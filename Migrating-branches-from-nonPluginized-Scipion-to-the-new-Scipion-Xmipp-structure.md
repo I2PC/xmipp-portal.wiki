@@ -67,7 +67,7 @@ After a while it should be installed. Therefore, the installed have created the 
       │          │
       │        [ . . . ]  # some coding files and dirs
       │
-      ├── build  # Compile files directory
+      ├── build  # Compiled files directory
            ├── bin  # Binaries
            │    │
            │  [ . . . ]  # xmipp programs
@@ -95,6 +95,32 @@ xmipp_reconstruct_significant (or any other)
     gedit ~/.basrc
                \-> export PYTHONPATH=$PYTHONPATH:~/xmipp_bundle/src/scipion-em-xmipp/xmipp3
     ```
+
+Let's have a look inside the plugin
+```
+    xmipp_bundle
+      ├── xmipp
+      ├── src
+      │    ├── xmippCore 
+      │    ├── xmippViz
+      │    ├── xmipp
+      │    │ 
+      │    ├── scipion-em-xmipp  > > > XMIPP PLUGIN < < <  **git repo**
+      │          │
+      │          ├── convert  # dir with convertings
+      │          │
+      │          ├── protocols  # dir with all the protocols
+      │          │
+      │          ├── tests  # dir with all the tests
+      │          │
+      │          ├── viewers  # dir with all the viewers
+      │          │
+      │      [ . . . ]  # general code files
+      │
+      ├── build
+
+ ```
+Notice that now all protocols are inside a dedicated directory, as well as the viewers.
 
 > We can set a pyCharm project with the Xmipp as a Scipion plugin. Therefore, open pyCharm and click on `File -> New project`. Then choose the location. It's preferable (but not necessary) to choose the python from scipion as interpreter navigating to `<pluginized_scipion>/software/bin/python2.7` in the interpreter section and, finally, `Create`. It's very useful to include the scipion as a python library to detect the imports. To do that, `File -> Settings`and click on the wheel at right of the interpreter field and `show all`. With the python from scipion selected, we click on the last icon at right (something like a folders tree) and, there, we add the `<pluginized_scipion>` directory by the **+** simbol.
 
@@ -129,11 +155,39 @@ If we have code in some branches based on the _devel_ branch of the non pluginiz
 
 The goal is to bring all the changes from our old branch in comparison with devel. To clearly see that changes is useful to simulate a pull request in GitHub against the _devel_ branch. Thus, go to `www.github.com/<your-user>/scipion` and search the branch that you want to migrate. Then, click on `New pull request` and change the base to **devel**. Now, a list of changed files has to be shown.
 
-This files may belong to scipion, xmipp, xmippCore or xmippViz. Thus, we need to identify where to migrate. Let's see some examples.
+This files may belong to scipion, xmipp, xmippCore or xmippViz in the new structure. Thus, we need to identify where to migrate it. It's **important to merge the files instead of copy/paste it**.
 
-Let's suppose that we have 6 changed files
-1.  **`config/templates/protocols.template`**: This file is genuine from Scipion. Then the change has to be migrated to the scipion repository. At this point you can use pyCharm (recomended) or meld (or any merging tool). With pyCharm
+First of all you need a **new branch in all the repositories** wto load your changes. We strongly recommend to use the same name in all the repositories! Look at the simulated pull request and evaluate if 
 
+Let's suppose that we have 5 changed files in the simulated pull request:
+1.  **`config/templates/protocols.template`**: This file is **from Scipion**. Then the change has to be migrated to the `scipion repository`. At this point you can use pyCharm (recomended) or meld (or any merging tool). With pyCharm, we open the _pluginized scipion_ project and, at the _project window_ (the directorys tree at left), we find the `config/templates/protocol.templete` and `right-click -> compare with -> <OLD_scipion>/config/templates/protocol.templete` to compare the two files and take the changes. Be careful to that!
+
+2.  **`pyworkflow/em/packages/xmipp3/protocol_blablabla.py`**: This file is the wrapper of the protocol, thus it belongs to the `xmipp plugin`. This file can be new or can be an improvement of an existing one. If it is **completely new**, just
+    ```
+    cp <OLD_scipion>/pyworkflow/em/packages/xmipp3/protocol_blablabla.py ~/xmipp_bundle/src/scipion-em-xmipp/protocols/protocol_blablabla.py
+    ```
+    but if it is an improvement of something existing **do not copy/paste, but COMPARE**. Open the _xmipp plugin_ project on pyCharm, search the `protocols/protocol_blablabla.py` at the files tree and `right-click -> compare with -> <OLD_scipion>/pyworkflow/em/packages/xmipp3/protocol_blablabla.py` and take your changes. Be careful to that, you can use the `Annotate` tool to check when that lines were included.
+
+    **The new structure can change the importing statements, thus take it into account.**
+
+3.  **`pyworkflow/em/packages/xmipp3/viewer.py`**: Probably you have included a new behavior of the viewer for your protocol. Notice that for the viewers is a similar operation that for the protocols, but taking into account that now we have a dedicated `viewers` directory.
+
+    In this case, the new structure issues can be more evident because maybe you imports your new protocol in the viewer and in the old structure the import was relative since was at the same directory, whereas now we must import the protocol `from xmipp3.protocols import XmippProtBlaBlaBla`.
+
+4.  **`software/em/xmipp/libraries/reconstruction/classification_blablabla.cpp`**: This belongs to the `xmipp repository` as it is a EM method. Again, if it is something **completely new**
+    ```
+    cp <OLD_scipion>/software/em/xmipp/libraries/reconstruction/classification_blablabla.cpp ~/xmipp_bundle/src/xmipp/libraries/reconstruction/classification_blablabla.cpp
+    ```
+
+If it is an improvement of an existing file **it must be merge**. Using pyCharm (even being a C++) or using the meld program
+    ```
+    meld <OLD_scipion>/software/em/xmipp/libraries/reconstruction/classification_blablabla.cpp ~/xmipp_bundle/src/xmipp/libraries/reconstruction/classification_blablabla.cpp
+    ```
+    
+5.  **`software/em/xmipp/libraries/data/metadata_label.cpp`**: If you have added a new metadata label you must to included in the `xmippCore repository`. Thus, merge it
+    ```
+    meld <OLD_scipion>/software/em/xmipp/libraries/data/metadata_label.cpp ~/xmipp_bundle/src/xmippCore/core/metadata_label.cpp
+    ```
 
 ### Xmipp developers hints
 
