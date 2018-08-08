@@ -157,9 +157,19 @@ The goal is to bring all the changes from our old branch in comparison with deve
 
 This files may belong to scipion, xmipp, xmippCore or xmippViz in the new structure. Thus, we need to identify where to migrate it. It's **important to merge the files instead of copy/paste it**.
 
-First of all you need a **new branch in all the repositories** wto load your changes. We strongly recommend to use the same name in all the repositories! Look at the simulated pull request and evaluate if 
+First of all you need a **new branch in all the repositories** where add your changes. We strongly recommend to use the same name in all the repositories! Look at the simulated pull request and evaluate if your change affect at the four repositories or just one or two. Then navigate to the repositories that must be updated and create a new branch with an appropriated name and starting with your initials. In the case of the xmipp bundle, you can do it in one step by
+```
+cd ~/xmipp_bundle
+./xmipp git checkout -b xx_new-classifying-protocol
+```
+And then in the scipion.
+```
+cd <pluginized_scipion>
+git checkout devel-pluginization  # to make sure that your new branch is base on that
+git checkout -b xx_new-classifying-protocol
+```
 
-Let's suppose that we have 5 changed files in the simulated pull request:
+Returning to the simulated pull request in GitHub, let's suppose that we have this 5 files to change:
 1.  **`config/templates/protocols.template`**: This file is **from Scipion**. Then the change has to be migrated to the `scipion repository`. At this point you can use pyCharm (recomended) or meld (or any merging tool). With pyCharm, we open the _pluginized scipion_ project and, at the _project window_ (the directorys tree at left), we find the `config/templates/protocol.templete` and `right-click -> compare with -> <OLD_scipion>/config/templates/protocol.templete` to compare the two files and take the changes. Be careful to that!
 
 2.  **`pyworkflow/em/packages/xmipp3/protocol_blablabla.py`**: This file is the wrapper of the protocol, thus it belongs to the `xmipp plugin`. This file can be new or can be an improvement of an existing one. If it is **completely new**, just
@@ -179,7 +189,7 @@ Let's suppose that we have 5 changed files in the simulated pull request:
     cp <OLD_scipion>/software/em/xmipp/libraries/reconstruction/classification_blablabla.cpp ~/xmipp_bundle/src/xmipp/libraries/reconstruction/classification_blablabla.cpp
     ```
 
-If it is an improvement of an existing file **it must be merge**. Using pyCharm (even being a C++) or using the meld program
+    If it is an improvement of an existing file **it must be merge**. Using pyCharm (even being a C++) or using the meld program
     ```
     meld <OLD_scipion>/software/em/xmipp/libraries/reconstruction/classification_blablabla.cpp ~/xmipp_bundle/src/xmipp/libraries/reconstruction/classification_blablabla.cpp
     ```
@@ -188,6 +198,34 @@ If it is an improvement of an existing file **it must be merge**. Using pyCharm 
     ```
     meld <OLD_scipion>/software/em/xmipp/libraries/data/metadata_label.cpp ~/xmipp_bundle/src/xmippCore/core/metadata_label.cpp
     ```
+
+After that, check that all works fine by running the test 
+```
+cd <pluginized_scipion>
+./scipion test xmipp3.tests.test_protocols_conteining_file.MyTest
+```
+and/or
+```
+./scipion [project MyTest]
+```
+
+If it is correct and you are happy with your updates, you can push it by
+```
+cd <pluginized_scipion>
+git status
+git add red-file-above-1 red-file-above-2 ...
+git commit -m 'some message'
+git push
+
+cd ~/xmipp_bundle
+./xmipp git status    # look if some file is untracked! For instance: classification_blablabla.cpp
+cd src/xmipp          # if its belong to another repo change this
+git add ..../classification_blablabla.cpp
+cd ~/xmipp_bundle
+./xmipp git commit -am 'some message'    # this will commit all the TRACKED files in red
+./xmipp push
+```
+
 
 ### Xmipp developers hints
 
