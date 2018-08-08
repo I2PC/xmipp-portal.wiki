@@ -175,26 +175,26 @@ git checkout -b xx_new-classifying-protocol
 
 Returning to the simulated pull request in GitHub, let's suppose that we have this 5 files to migrate:
 **It's very important to merge the files instead of copy/paste it**
-1.  **`config/templates/protocols.template`**: This file is genuine from Scipion. Then the change has to be migrated to the **scipion repository**. At this point you can use pyCharm (recomended) or meld (or any merging tool). With pyCharm, we open the _pluginized scipion_ project and, at the _project window_ (the directorys tree at left), we find the `config/templates/protocol.templete` and `right-click -> compare with -> <OLD_scipion>/config/templates/protocol.templete` to compare the two files and take the changes. Be careful to that!
+1.  **`config/templates/protocols.template`**: This file is genuine from Scipion. Then, the change has to be migrated to the **scipion repository**. At this point you can use pyCharm (recomended) or meld (or any merging tool). With pyCharm, open the **_pluginized scipion_** project and, at the _project window_ (the files tree at left), find the `config/templates/protocol.templete` and `right-click -> compare with -> <OLD_scipion>/config/templates/protocol.templete` to compare the two files and take YOUR changes. Be careful to that!
 
 2.  **`pyworkflow/em/packages/xmipp3/protocol_blablabla.py`**: This file is the wrapper of the protocol, thus it belongs to the **xmipp plugin**. This file can be new or can be an improvement of an existing one. If it is **completely new**, just
     ```
     cp <OLD_scipion>/pyworkflow/em/packages/xmipp3/protocol_blablabla.py ~/xmipp_bundle/src/scipion-em-xmipp/protocols/protocol_blablabla.py
     ```
-    but if it is an improvement of something existing **do not copy/paste, but COMPARE**. Open the _xmipp plugin_ project on pyCharm, search the `protocols/protocol_blablabla.py` at the files tree and `right-click -> compare with -> <OLD_scipion>/pyworkflow/em/packages/xmipp3/protocol_blablabla.py` and take your changes. Be careful to that, you can use the `Annotate` tool to check when that lines were included.
+    but if it is an improvement of something existing **do not copy/paste, COMPARE!**. Open the **_xmipp plugin_** project on pyCharm, search the `protocols/protocol_blablabla.py` at the files tree and `right-click -> compare with -> <OLD_scipion>/pyworkflow/em/packages/xmipp3/protocol_blablabla.py` and take your changes. Be careful to that, you can use the `Annotate` tool to check when that lines were included.
 
     **The new structure can change the importing statements, thus take it into account.**
 
-3.  **`pyworkflow/em/packages/xmipp3/viewer.py`**: Probably you have included a new behavior of the viewer for your protocol. Notice that for the viewers is a similar operation that for the protocols, but taking into account that now we have a dedicated `viewers` directory.
+3.  **`pyworkflow/em/packages/xmipp3/viewer.py`**: Probably you have included a new behavior of the viewer for your protocol. Notice that for the viewers is a similar operation than for the protocols, but taking into account that now we have a dedicated `viewers` directory.
 
-    In this case, the new structure issues can be more evident because maybe you imports your new protocol in the viewer and in the old structure the import was relative since was at the same directory, whereas now we must import the protocol `from xmipp3.protocols import XmippProtBlaBlaBla`.
+    In this case, the new structure issues can be more evident because in the old structure the import was relative (since was at the same directory) whereas now, we must import the protocol using `from xmipp3.protocols import XmippProtBlaBlaBla`.
 
-4.  **`software/em/xmipp/libraries/reconstruction/classification_blablabla.cpp`**: This belongs to the **xmipp repository** as it is a EM method. Again, if it is something **completely new**
+4.  **`software/em/xmipp/libraries/reconstruction/classification_blablabla.cpp`**: This belongs to the **xmipp repository** since it is a EM method. Again, if it is something **completely new** you can copy
     ```
     cp <OLD_scipion>/software/em/xmipp/libraries/reconstruction/classification_blablabla.cpp ~/xmipp_bundle/src/xmipp/libraries/reconstruction/classification_blablabla.cpp
     ```
 
-    If it is an improvement of an existing file **it must be merge**. Using pyCharm (even being a C++) or using the meld program
+    but if it is an improvement of an existing file **it must be merge**. Using pyCharm (even being a C++ file) or using the meld program
     ```
     meld <OLD_scipion>/software/em/xmipp/libraries/reconstruction/classification_blablabla.cpp ~/xmipp_bundle/src/xmipp/libraries/reconstruction/classification_blablabla.cpp
     ```
