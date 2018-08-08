@@ -174,7 +174,6 @@ git checkout -b xx_new-classifying-protocol
 ```
 
 Returning to the simulated pull request in GitHub, let's suppose that we have this 5 files to migrate:
-
 **It's very important to merge the files instead of copy/paste it**
 1.  **`config/templates/protocols.template`**: This file is genuine from Scipion. Then the change has to be migrated to the **scipion repository**. At this point you can use pyCharm (recomended) or meld (or any merging tool). With pyCharm, we open the _pluginized scipion_ project and, at the _project window_ (the directorys tree at left), we find the `config/templates/protocol.templete` and `right-click -> compare with -> <OLD_scipion>/config/templates/protocol.templete` to compare the two files and take the changes. Be careful to that!
 
