@@ -1,6 +1,6 @@
 
 
-# !xmipp_transform_normalize (v3.1)
+# xmipp_transform_normalize (v3.1)
 
 
 ## Usage
