@@ -30,53 +30,51 @@ $ ml_tomo ...
 
  __Parameters__
 
-* `` Selfile with input images
-* ``__OR__`` Selfile with initial reference images / single reference image OR number of reference images. The latter will automatically generate`nref` references by averaging over`nref` equally-sized random subsets of the input selfile in random orientations.
-* ` -o <rootname`mltomo> = Rootname for all output files
-* ``  Docfile with orientations and missing data regions for all particles (see[[#ImageDocFileFormat]])
-* `` Docfile with missing data region definitions (see[[#MissingDocFileFormat]])
-* `` Use constrained cross-correlation and weighted averaging instead of ML (This is useful for external references)
-* ` -ang <float`10> =  Angular sampling rate (in degrees)
-* `` Angular search range around orientations from docfile (by default, exhaustive searches are performed)
-* `` Keep rot angle searches exhaustive (when using -ang_search)
-* ` -limit_trans <float`-1> = Maximum allowed shifts (negative value means no restriction)
-* ` -reg0 <float`0.> =  Initial regularization parameters (in N/K^2)
-* ` -regF <float`0.> =  Final regularization parameters (in N/K^2)
-* ` -reg_steps <int`5> =  Number of iterations in which the regularization is changed from reg0 to regF
-* ``  Keep rotations from docfile fixed, only translate and classify
-* ``  Keep rotations and translations from docfile fixed, only classify
-* ``  Keep rotations, translations and classes from docfile fixed, only output weighted averages
-* ` -sym <symgroup`c1> =  Symmetry group
-* ` -iter <N`25> =  Number of iterations to perform
-* ``  Keep transformations from docfile (otherwise start from random)
-* ``   Apply random perturbations to angular sampling in each iteration
-* ``  Use downscaled (in fourier space) images of this size
-* ` -maxres <float`0.5> = Maximum resolution (in pixel^-1) to use
-* ` -thr <int`1> =  Number of shared-memory threads to use in parallel
-* ``  Show all possible input parameters
-
-
+* `-i` Selfile with input images
+* `-ref <selfile/image>` __OR__ `-nref [init]` Selfile with initial reference images / single reference image OR number of reference images. The latter will automatically generate`nref` references by averaging over`nref` equally-sized random subsets of the input selfile in random orientations.
+* ` -o <rootname=mltomo>` Rootname for all output files
+* `-doc`  Docfile with orientations and missing data regions for all particles (see[[#ImageDocFileFormat]])
+* `-missing` Docfile with missing data region definitions (see[[#MissingDocFileFormat]])
+* `-maxCC` Use constrained cross-correlation and weighted averaging instead of ML (This is useful for external references)
+* `-ang <float=10>` Angular sampling rate (in degrees)
+* `-ang_search` Angular search range around orientations from docfile (by default, exhaustive searches are performed)
+* `-dont_limit_rotrange` Keep rot angle searches exhaustive (when using -ang_search)
+* `-limit_trans <float=-1>` Maximum allowed shifts (negative value means no restriction)
+* `-reg0 <float=0.>` Initial regularization parameters (in N/K^2)
+* `-regF <float=0.>` Final regularization parameters (in N/K^2)
+* `-reg_steps <int=5>` Number of iterations in which the regularization is changed from reg0 to regF
+* `-dont_rotate` Keep rotations from docfile fixed, only translate and classify
+* `-dont_align` Keep rotations and translations from docfile fixed, only classify
+* `-only_average` Keep rotations, translations and classes from docfile fixed, only output weighted averages
+* `-sym <symgroup=c1>` Symmetry group
+* `-iter <N=25>` Number of iterations to perform
+* `-keep_angles` Keep transformations from docfile (otherwise start from random)
+* `-perturb` Apply random perturbations to angular sampling in each iteration
+* `-dim` Use downscaled (in fourier space) images of this size
+* `-maxres <float=0.5>` Maximum resolution (in pixel^-1) to use
+* `-thr <int=1>` Number of shared-memory threads to use in parallel
+* `-more_options` Show all possible input parameters
 
 Additional options:
 
-* ` -impute_iter <int`1> = Number of iterations for inner imputation loop
-* ` -iter <int`100> =  Maximum number of iterations to perform
-* ``  number of initial iteration
-* ` -noise <float`1> =  Expected standard deviation for pixel noise
-* ` -offset <float`3> =  Expected standard deviation for origin offset [pix]
-* ` -frac <docfile`""> = Docfile with expected model fractions (defaulteven distr.)
-* `` restart a run with all parameters as in the logfile
-* ``  Do not re-estimate the standard deviation in the pixel noise
-* ``  Do not re-estimate the standard deviation in the origin offsets
-* ``  Do not re-estimate the model fractions
-* ` -eps <float`5e-5> =  Stopping criterium
-* ` -pixel_size <float`1> = Pixel size (in Anstrom) for resolution in FSC plots
-* ` -tilt0 <float`-91.> = Limit tilt angle search from tilt0 to tiltF (in degrees)
-* ` -tiltF <float`91.> = Limit tilt angle search from tilt0 to tiltF (in degrees)
-* ``  Mask particles; only valid in combination with -dont_align
-* ``  Use weighted averaging, rather than imputation
-* ` -noimp_threshold <float`1>  = Threshold to avoid division by zero for weighted averaging
-* ``  Experimental: equalize power spectra of all tilt-series
+* `-impute_iter <int=1>` Number of iterations for inner imputation loop
+* `-iter <int=100>` Maximum number of iterations to perform
+* `-istart` Number of initial iteration
+* `-noise <float=1>` Expected standard deviation for pixel noise
+* `-offset <float=3>` Expected standard deviation for origin offset [pix]
+* `-frac <docfile="">` Docfile with expected model fractions (defaulteven distr.)
+* `-restart` Restart a run with all parameters as in the logfile
+* `-fix_sigma_noise` Do not re-estimate the standard deviation in the pixel noise
+* `-fix_sigma_offset` Do not re-estimate the standard deviation in the origin offsets
+* `-fix_fractions` Do not re-estimate the model fractions
+* `-eps <float=5e-5>` Stopping criterium
+* `-pixel_size <float=1>` Pixel size (in Anstrom) for resolution in FSC plots
+* `-tilt0 <float=-91.>` Limit tilt angle search from tilt0 to tiltF (in degrees)
+* `-tiltF <float=91.>` Limit tilt angle search from tilt0 to tiltF (in degrees)
+* `-mask` Mask particles; only valid in combination with -dont_align
+* `-dont_impute` Use weighted averaging, rather than imputation
+* `-noimp_threshold <float=1>` Threshold to avoid division by zero for weighted averaging
+* `-adjust_spectra` Experimental: equalize power spectra of all tilt-series
 
 
 ## Input file formats
