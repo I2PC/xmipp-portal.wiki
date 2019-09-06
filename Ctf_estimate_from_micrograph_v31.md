@@ -5,7 +5,7 @@
 
 ## Usage
 
-Estimate the CTF from a micrograph.    The PSD of the micrograph is first estimated using periodogram averaging or    ARMA models ( [See article](http://www.ncbi.nlm.nih.gov/pubmed/12623169)).    Then, the PSD is enhanced ( [See article](http://www.ncbi.nlm.nih.gov/pubmed/16987671)).    And finally, the CTF is fitted to the PSD, being guided by the enhanced PSD    ( [See article](http://www.ncbi.nlm.nih.gov/pubmed/17911028)).
+Estimate the CTF from a micrograph.    The PSD of the micrograph is first estimated using periodogram averaging or    ARMA models ([See article](http://www.ncbi.nlm.nih.gov/pubmed/12623169)).    Then, the PSD is enhanced ([See article](http://www.ncbi.nlm.nih.gov/pubmed/16987671)).    And finally, the CTF is fitted to the PSD, being guided by the enhanced PSD    ([See article](http://www.ncbi.nlm.nih.gov/pubmed/17911028)).
 
  __See also__ [[Ctf_enhance_psd_v3]]
 
