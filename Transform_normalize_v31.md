@@ -44,7 +44,7 @@ $``:           Input file: metadata, stack, volume or image.      $`--mode &lt;m
 
 ## Examples and notes
 
-Normalize using[[OldXmipp]] method<pre>
+Normalize using [[OldXmipp]] method<pre>
 xmipp_transform_normalize -i images.sel --method [[OldXmipp]]
 </pre>Normalize 64x64 images using [[NewXmipp]] method<pre>
 xmipp_transform_normalize -i images.sel --method [[NewXmipp]] --background circle 29
