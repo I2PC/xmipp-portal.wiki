@@ -19,7 +19,7 @@ $``:            Selfile with the input images      $`--odir &lt;dir`.&gt;     $`
 
 * 
   * 
-  *  See[[CL2D]] paper for the definition of correntropy   $``:            Instead of enhanced clustering   $`--maxShift &lt;d`10&gt;  $``:            By default, some images may not be classified. Use this option to classify them all.   $``:            By default, input images are normalized to have 0 mean and standard deviation 1   $``:            By default, input images are studied unmirrored and mirrored
+  *  See [[CL2D]] paper for the definition of correntropy   $``:            Instead of enhanced clustering   $`--maxShift &lt;d`10&gt;  $``:            By default, some images may not be classified. Use this option to classify them all.   $``:            By default, input images are normalized to have 0 mean and standard deviation 1   $``:            By default, input images are studied unmirrored and mirrored
 
 
 ## Examples and notes
