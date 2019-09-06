@@ -5,7 +5,7 @@
 
 ## Usage
 
-Adjust a parametric model to a PSD file.    The PSD is enhanced ( [See article](http://www.ncbi.nlm.nih.gov/pubmed/16987671)).    And finally, the CTF is fitted to the PSD, being guided by the enhanced PSD    ( [See article](http://www.ncbi.nlm.nih.gov/pubmed/17911028)).
+Adjust a parametric model to a PSD file.    The PSD is enhanced ([See article](http://www.ncbi.nlm.nih.gov/pubmed/16987671)).    And finally, the CTF is fitted to the PSD, being guided by the enhanced PSD    ([See article](http://www.ncbi.nlm.nih.gov/pubmed/17911028)).
 
  __See also__ [[Ctf_estimate_from_micrograph_v3]] [[Ctf_enhance_psd_v3]]
 
