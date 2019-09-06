@@ -23,7 +23,7 @@ $``:           Input file: metadata, stack, volume or image.      $`--mode &lt;m
   * 
   * 
   * 
-  *  Subtract ramp and then[[NewXmipp]]
+  *  Subtract ramp and then [[NewXmipp]]
   *  $``:            Invert contrast.   $`--thr_black_dust &lt;sblack`-3.5&gt;  $`--thr_white_dust &lt;swhite`3.5&gt;  $`--thr_neigh &lt;value`1.2&gt;  $``:            Requires --method Random. I=aI+b.   $``:            Apply a mask depending on the tilt   requires --method Tomography or Tomography0   $``:
 
        where &lt;mode&gt; can be:
@@ -45,13 +45,13 @@ $``:           Input file: metadata, stack, volume or image.      $`--mode &lt;m
 ## Examples and notes
 
 Normalize using[[OldXmipp]] method<pre>
-xmipp_transform_normalize -i images.sel --method[[OldXmipp]]
-</pre>Normalize 64x64 images using[[NewXmipp]] method<pre>
-xmipp_transform_normalize -i images.sel --method[[NewXmipp]] --background circle 29
-</pre>Normalize 64x64 images using[[NewXmipp]] method and a crown mask<pre>
-xmipp_transform_normalize -i images.sel --method[[NewXmipp]] --mask crown 29 32
+xmipp_transform_normalize -i images.sel --method [[OldXmipp]]
+</pre>Normalize 64x64 images using [[NewXmipp]] method<pre>
+xmipp_transform_normalize -i images.sel --method [[NewXmipp]] --background circle 29
+</pre>Normalize 64x64 images using [[NewXmipp]] method and a crown mask<pre>
+xmipp_transform_normalize -i images.sel --method [[NewXmipp]] --mask crown 29 32
 </pre>Normalize a volume to have zero mean and unit variance<pre>
-xmipp_transform_normalize -i volume.vol --method[[OldXmipp]]
+xmipp_transform_normalize -i volume.vol --method [[OldXmipp]]
 </pre>Normalize a volume so that the noise outside a sphere of radius 29 has zero mean and unit variance<pre>
 xmipp_transform_normalize -i volume.vol --background circle 29
 </pre>
