@@ -17,7 +17,7 @@ _PSD estimation_    $`--psd_estimator &lt;method`periodogram&gt;        where &l
 
 * 
   * 
-  *  $`--pieceDim &lt;d`512&gt;  $`--overlap &lt;o`0.5&gt;  $`--skipBorders &lt;s`2&gt;  $`--Nsubpiece &lt;N`1&gt; =:            Each piece is further subdivided into[[NxN]] subpieces.   This option is useful for small micrographs in which    not many pieces of size pieceDim x pieceDim can be defined.    Note that this is not the same as defining a smaller pieceDim.    Defining a smaller pieceDim, would result in a small PSD, while    subdividing the piece results in a large PSD, although smoother.   $`--mode &lt;mode`micrograph&gt;  where &lt;mode&gt; can be:
+  *  $`--pieceDim &lt;d`512&gt;  $`--overlap &lt;o`0.5&gt;  $`--skipBorders &lt;s`2&gt;  $`--Nsubpiece &lt;N`1&gt; =:            Each piece is further subdivided into [[NxN]] subpieces.   This option is useful for small micrographs in which    not many pieces of size pieceDim x pieceDim can be defined.    Note that this is not the same as defining a smaller pieceDim.    Defining a smaller pieceDim, would result in a small PSD, while    subdividing the piece results in a large PSD, although smoother.   $`--mode &lt;mode`micrograph&gt;  where &lt;mode&gt; can be:
   * 
   * 
   * 
