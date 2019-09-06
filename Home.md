@@ -11,5 +11,4 @@
 *  [[ImageFormats]] All image formats supported by Xmipp
 *  [[FileFormats]]
 *  [[Conventions]]
-*  [Use of Xmipp at the EMDB](Http://www.ebi.ac.uk/pdbe/emdb/statistics_softwareUseOfXmippAtTheEMDB)
 *  [Resolution of reconstructed volumes with Xmipp at the EMDB](Http://www.ebi.ac.uk/pdbe/emdb/statistics_mic_softResolutionOfReconstructedVolumesWithXmippAtTheEMDB)
