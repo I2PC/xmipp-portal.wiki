@@ -9,7 +9,7 @@ Compute the core of a [[CL2D]] clustering
 
  __Parameters__
 
-$``:            Rootname of the[[CL2D]]      $``:            Output directory of the[[CL2D]]      $`--computeCore &lt;thPCAZscore`3&gt; &lt;NPCA=2&gt;     $ or`--computeStableCore &lt;tolerance`1&gt;
+$``:            Rootname of the[[CL2D]]      $``:            Output directory of the [[CL2D]]      $`--computeCore &lt;thPCAZscore`3&gt; &lt;NPCA=2&gt;     $ or`--computeStableCore &lt;tolerance`1&gt;
 ## Examples and notes
 
 <pre>
