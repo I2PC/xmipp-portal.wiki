@@ -9,7 +9,7 @@ Split a metadata (randomly by default) in any number of equally sized output met
 
  __Parameters__
 
-$``:            Input[[MetaData]] File      $`-n &lt;parts`2&gt; =:            Number of output[[MetaDatas]]      $`--oroot &lt;rootname`&gt; =:            Rootname for output[[MetaDatas]]   output will be rootname_<n>.xmd      $``:            Do not generate random groups      $``:            Do not sort the outputs[[MetaData]]      $``:            Do not remove disabled images from[[MetaData]]      $`-l &lt;label`image&gt;
+$``:            Input[[MetaData]] File      $`-n &lt;parts`2&gt; =:            Number of output[[MetaDatas]]      $`--oroot &lt;rootname`&gt; =:            Rootname for output[[MetaDatas]]   output will be rootname_<n>.xmd      $``:            Do not generate random groups      $``:            Do not sort the outputs[[MetaData]]      $``:            Do not remove disabled images from [[MetaData]]      $`-l &lt;label`image&gt;
 ## Examples and notes
 
 Splits input.sel in two parts:<pre>
