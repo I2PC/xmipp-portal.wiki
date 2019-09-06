@@ -9,7 +9,7 @@ Perform (multi-reference) 2D-alignment using a maximum-likelihood (ML) target fu
 
 The output of the program consists of the refined reference images (weighted averages over all experimental images).    The experimental images are not altered at all. In terms of the ML approach, optimal transformations and references for    each image do not play the same role as in the conventional cross-correlation (or least-sqaures) approach. This program    can also be used for reference-free 2D-alignment using only a single reference: just supply`--nref 1` .    Although the calculations can be rather time-consuming (especially for many, large experimental images and a large number of references),    we strongly recommend to let the calculations converge. In our experience this takes in the order of 10-100 iterations, depending on the    number images, the amount of noise, etc. The default stopping criterium has yielded satisfactory results in our experience. A parallel    version of this program has been implemented.
 
-__See also__[[Mpi_ml_align2d_v3]]
+__See also__ [[Mpi_ml_align2d_v3]]
 
 __Parameters__
 
