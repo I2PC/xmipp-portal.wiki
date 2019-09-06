@@ -13,7 +13,7 @@ $``:           List of images to align   Alignment parameters can be provided   
 
 * 
   * 
-  *  $`--label &lt;image_label`image&gt;  $`-o, --output &lt;output_file`&gt;  $`--save_metadata_stack &lt;output_md`&gt;  $``:            Store the original image filename in the output    metadata in column imageOriginal.   $``:            Preserve the columns from the input metadata.   Some of the column values can be changed by the program.   $``:            Metadata with the reference images and their angles  Must be created with[[Angular_project_library_v3]]   $`--sym &lt;symmetry_file`&gt; =:            Symmetry file if any  The definition of the symmetry is described at[[Transform_symmetrize_v3]]   $`--max_shift_change &lt;r`0&gt;  $`--psi_step &lt;ang`5&gt;  $`--shift_step &lt;r`1&gt;
+  *  $`--label &lt;image_label`image&gt;  $`-o, --output &lt;output_file`&gt;  $`--save_metadata_stack &lt;output_md`&gt;  $``:            Store the original image filename in the output    metadata in column imageOriginal.   $``:            Preserve the columns from the input metadata.   Some of the column values can be changed by the program.   $``:            Metadata with the reference images and their angles  Must be created with [[Angular_project_library_v3]]   $`--sym &lt;symmetry_file`&gt; =:            Symmetry file if any  The definition of the symmetry is described at [[Transform_symmetrize_v3]]   $`--max_shift_change &lt;r`0&gt;  $`--psi_step &lt;ang`5&gt;  $`--shift_step &lt;r`1&gt;
 
 
 
