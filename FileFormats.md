@@ -35,7 +35,7 @@ Xmipp metadata files should satisfy:
 
 #### Phantom metadata file
 
-Phantom parametric file consist in a file with two [[MetaDatas]]. The first [[MetaData]] describes global phantom charaterictics (size, background, etc) while the second one is employed to enumerate the different properties of the phantom features.
+Phantom parametric file consist in a file with two MetaDatas. The first [[MetaData]] describes global phantom charaterictics (size, background, etc) while the second one is employed to enumerate the different properties of the phantom features.
 ##### General Phantom Parameters:
 
 This metadata file describes the general parameters of phantom in block1:
