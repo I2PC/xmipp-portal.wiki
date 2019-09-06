@@ -21,7 +21,7 @@ $``:            Input xmipp metadata file       $``:            Output emx  meta
 
 ## Examples and notes
 
-Export information from Metadata[[XmippFile]] file to EMX<pre>
+Export information from Metadata [[XmippFile]] file to EMX<pre>
 xmipp_export_emx -i microgaph.xmd -a 0.1
 input is the file micrograph.xmd created by screen micrograph protocol
 </pre>
