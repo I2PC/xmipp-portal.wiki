@@ -1,5 +1,5 @@
 
- [ML2D](http://xmipp.cnb.csic.es/twiki/bin/view/Xmipp/MLalign2D)) with reprojections of your model (reference.vol) in Xmipp:
+ [ML2D](http://xmipp.cnb.csic.es/twiki/bin/view/Xmipp/MLalign2D) with reprojections of your model (reference.vol) in Xmipp:
 
 
 ```
