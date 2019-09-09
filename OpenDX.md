@@ -2,7 +2,7 @@
 
 ## OpenDX
 
-[[http://www.opendx.org/ [[OpenDX]]]] is a visualization program to produce high quality images based on 2- or 3-D data. Its possibilities are similar to those of AVS or Iris Explorer with the advantage that it is open source. These pages comment on how to visualize XMIPP/SPIDER volumes using opendx. (In general any format that stores a volume as a header and an array of numbers can be visualized following the instructions described in this page).
+[[http://www.opendx.org/ ]] is a visualization program to produce high quality images based on 2- or 3-D data. Its possibilities are similar to those of AVS or Iris Explorer with the advantage that it is open source. These pages comment on how to visualize XMIPP/SPIDER volumes using opendx. (In general any format that stores a volume as a header and an array of numbers can be visualized following the instructions described in this page).
 
 Disclaimer You will need to read theOpenDX [[http://www.opendx.org/support Quickstart Guide]] manual to understand these pages, but at least we will tell you how to import the data soOpenDX understands it.
 #### Visualizing  simple cubic grids
