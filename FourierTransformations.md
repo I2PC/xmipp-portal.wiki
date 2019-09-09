@@ -56,13 +56,13 @@ Normally, FFTW only computes one half of the spectrum for real valued inputs (be
 All functions for index<->frequency conversions are in&nbsp;<a href="http://xmipp.cnb.uam.es/~xmipp/trunk/xmipp/documentation/html/group__Fourier">xmipp_fft.h</a>.
 ## Fourier filters
 
-Fourier filters are implemented through the class&nbsp;<a href="http://xmipp.cnb.uam.es/~xmipp/trunk/xmipp/documentation/html/classFourierFilter">FourierFilter</a>. You need to include <reconstruction/fourier_filter.h>.
+Fourier filters are implemented through the class&nbsp;<a href="https://github.com/I2PC/xmipp-portal/wiki/FourierFilter">FourierFilter</a>. You need to include <reconstruction/fourier_filter.h>.
 
 This class can apply Fourier filters whose mask in Fourier space is binary or continuous, 2D or 3D. Normally the mask is not explicitly created in memory. For instance, for applying a low pass filter, the mask is calculated on the fly during the application of the filter to any image. However, for certain filter types considered to be difficult on the fly, the mask is explicitly created in memory before applying it. Then, during the application, the mask value is simply read from this internal variable. In the following we see a couple of examples of filter application.
 
 Application of a Highpass filter to an image
 
- Image<double> I; I.read("image.xmp");[[FourierFilter]] Filter;[[Filter.FilterBand]]=HIGHPASS; Filter.w1=0.05; Filter.raised_w=0.02; I().setXmippOrigin(); Filter.applyMaskSpace(I()); I.write("filtered_image.xmp");
+ Image<double> I; I.read("image.xmp"); [[FourierFilter]] Filter;[[Filter.FilterBand]]=HIGHPASS; Filter.w1=0.05; Filter.raised_w=0.02; I().setXmippOrigin(); Filter.applyMaskSpace(I()); I.write("filtered_image.xmp");
 
 Application of a Wedge filter to a volume
 
