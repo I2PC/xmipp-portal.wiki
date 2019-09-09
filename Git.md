@@ -482,7 +482,7 @@ fi
 ```
 ### Brief guide to "How to deal with master and 3.1 branch"
 
-See[[ReleaseManagement]]
+See [[ReleaseManagement]]
 ### Additional info
 
 &nbsp;<a href="http://freeplane.sourceforge.net/wiki/index.php/Git_howto">http://freeplane.sourceforge.net/wiki/index.php/Git_howto</a>
