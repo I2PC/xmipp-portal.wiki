@@ -388,7 +388,7 @@ std::cout << "Initializing Python\n";  annotate_processor_time(&t0);  Py_Initial
 
 // Import testPython  std::cout << "Importing module\n";  annotate_processor_time(&t0);[[PyObject]]* pName =[[PyString]]_FromString("testPython"); // Import testPython  PyObject* pModule = PyImport_Import(pName);  Py_DECREF(pName);      std::cout << elapsed_time(t0,false) << std::endl;
 
-// Call sum  std::cout << "Calling sum\n";  annotate_processor_time(&t0);[[PyObject]] *arglist = Py_BuildValue("OO", pyI, pyI);  PyObject *pFunc = PyObject_GetAttrString(pModule, "sum");  PyObject *result = PyObject_CallObject(pFunc, arglist);      std::cout << elapsed_time(t0,false) << std::endl;  std::cout << "In Python: " << PyFloat_AsDouble(result) << std::endl;  } catch (XmippError e)  {  std::cout << e << std::endl;  }  return 0; } </sticky>
+// Call sum  std::cout << "Calling sum\n";  annotate_processor_time(&t0); [[PyObject]] *arglist = Py_BuildValue("OO", pyI, pyI);  PyObject *pFunc = PyObject_GetAttrString(pModule, "sum");  PyObject *result = PyObject_CallObject(pFunc, arglist);      std::cout << elapsed_time(t0,false) << std::endl;  std::cout << "In Python: " << PyFloat_AsDouble(result) << std::endl;  } catch (XmippError e)  {  std::cout << e << std::endl;  }  return 0; } </sticky>
 
 You have to compile with
 
