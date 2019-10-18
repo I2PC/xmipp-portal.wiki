@@ -153,7 +153,7 @@ This program converts between several image file formats. So far the following f
 
 ```
 
-   xmipp_convert_image ...
+   xmipp_image_convert ...
 
 
 ```
@@ -176,19 +176,19 @@ This program converts between several image file formats. So far the following f
 * convert from spider to mrc
 
 <pre>
-      xmipp_convert_image -i myfile.spi -o myfile.mrc
+      xmipp_image_convert -i myfile.spi -o myfile.mrc
 </pre>
 
 * convert from spider to tiff 32 bits
 
 <pre>
-      xmipp_convert_image -i myfile.spi -o myfile.tiff --bits 32
+      xmipp_image_convert -i myfile.spi -o myfile.tiff --bits 32
 </pre>
 
 * convert from raw to spider. Raw file size is 321x456 pixels, datatype float, headersize=1024 and ieee float numbers are in littleendiam (machine is bigendiam)
 
 <pre>
-      xmipp_convert_image -i myfile.raw#321,456,1024,float,r -o 
+      xmipp_image_convert -i myfile.raw#321,456,1024,float,r -o 
 </pre> In general raw format follows the convention <raw>            raw#xDim,yDim,[zDim],offset,datatype,[r]  <raw>
 
 --[[Main.AlfredoSolano]] - 16 Jan 2007
