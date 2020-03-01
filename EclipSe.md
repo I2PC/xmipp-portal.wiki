@@ -41,15 +41,31 @@ Once everything explained above has been done, you will be able to work directly
 If you have already created the project right click on the project name, choose "Team->Share project->Git" and then choose the .git directory that is inside the Xmipp root directory.
 ### Gdb - Debugging a program
 
-First of all, you must set the option __debug=1__ for [[BuildingWithSCons]] either in installation or changing the configuration, and then recompile all xmipp project.
+Before debugging Xmipp, it is needed to set the compilation of the software to debugging mode. This can be done by changing the flag __Debug__ from False (default) to True in the corresponding __xmipp.conf__ file. It is importante to note that, depending on the location of the source file to be debugged, a different __xmipp.conf__ file should be modified (e.g. if we want to debug the source files from XmippCore, it will be enough to change the configuration file of XmippCore and recompile).
 
-The first time you debug a program, you must create a debug launch configuration. To do this:
+Once Xmipp debugging mode is ready, it will be needed to setup the debugger in our corresponding IDE. In the case of Eclipse, the first step is to set up a new run configuration. To do so, the following steps can be followed:
 
-1 In C/C++ Projects view, select a project.    1 Click __Run__ -&gt; __Debug Configurations__.    1 In the __Debug Configurations__ window, click __New__ to create a configuration profile.    1 In the __Name__ box, type a descriptive name for the debug configuration (i.e. "Xmipp Debug").    1 In the __Project__ box, type the name of the project containing the application you want to debug or select it clicking on __Browse__ button.    1 In the __C/C++ Application__ box, type the name of the executable that you want to run, or browse to select it.    1 In __Arguments__ tab, specify the execution arguments your application uses and the working directory for a run configuration.    1 In __Debugger__ tab, select the __gdb debugger__ (gdb/mi also works).    1 Make sure that __Standard Create Process Launcher__ is selected as preferred launcher. At the bottom of the __Debug Configurations__ window.    1 Click __Apply__ to save the configuration. To use a debug configuration:
+1. In C/C++ Projects view, select a project.
+2. Click __Run__ -&gt; __Debug Configurations__.
+3. In the __Debug Configurations__ window, click __New__ to create a configuration profile.
+4. In the __Name__ box, type a descriptive name for the debug configuration (i.e. "Xmipp Debug").
+5. In the __Project__ box, type the name of the project containing the application you want to debug or select it clicking on __Browse__ button.
+6. In the __C/C++ Application__ box, type the name of the executable that you want to run, or browse to select it (the executables are usually located in the folder bin inside build folder).
+7. In __Arguments__ tab, specify the execution arguments your application uses and the working directory for a run configuration.
+8. In __Debugger__ tab, select the __gdb debugger__ (gdb/mi also works).
+9. Make sure that __Standard Create Process Launcher__ is selected as preferred launcher. At the bottom of the __Debug Configurations__ window.
+10. Click __Apply__ to save the configuration
 
-1 Click __Run__ -&gt; __Debug__.    1 In the Debug dialog box, select a debug configuration from the Configurations list.    1 Click __Debug__. You can reuse a previously created debug launch configuration to debug your program.
+To use a debug configuration:
+
+1. Click __Run__ -&gt; __Debug__.
+2. In the Debug dialog box, select a debug configuration from the Configurations list.
+3. Click __Debug__. You can reuse a previously created debug launch configuration to debug your program.
 
 The debug perspective is opened and the application window opens on top. The C/C++ editor window is repositioned in the perspective.
+
+It is also possible to configure other popular IDEs and code editors to work with Xmipp. The following links show the steps to be followed for other popular choices like [CLion](https://github.com/I2PC/xmipp-portal/wiki/CLion/) and [VSCode](https://github.com/I2PC/xmipp-portal/wiki/VSCode/).
+
 ### AStyle
 
  [Artistic Style](http://astyle.sourceforge.net/) is a source code indenter, formatter, and beautifier for the C, C++, C# and Java programming languages. The plugin for Eclipse could be installed from here: [http://astyleclipse.sourceforge.net/update](http://astyleclipse.sourceforge.net/update) (go to Eclipse-&gt;Help-&gt;Install new software). Quick start: In Preference choose Astyle Plugin in C++ Code Formatter, then right click in editor and choose Format to use. see screenshots for what the preference page looks like
