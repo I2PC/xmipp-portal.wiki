@@ -7,7 +7,11 @@ The CDT (C/C++ Development Tools) Project provides a fully functional C and C++ 
 
 ## How to install
 
-The Eclipse installation process has four main steps:    1 Install the Java runtime environment (JRE 5.0 recommended)    1 Install the Eclipse software (It does not includes JRE).    1 Launch Eclipse.    1 Install a set of plugins for extend functionality. If you have the Java software installed, you only need to download the Eclipse package from [http://www.eclipse.org/downloads/](http://www.eclipse.org/downloads/) be sure of select __Eclipse IDE for C/C++ Developers__ and for the platform you want( ej: Windows, Linux, 32 or 64 bits).
+The Eclipse installation process has four main steps:
+1. Install the Java runtime environment (JRE 5.0 recommended)
+2. Install the Eclipse software (It does not includes JRE).
+3. Launch Eclipse.
+4. Install a set of plugins for extend functionality. If you have the Java software installed, you only need to download the Eclipse package from [http://www.eclipse.org/downloads/](http://www.eclipse.org/downloads/) be sure of select __Eclipse IDE for C/C++ Developers__ and for the platform you want( ej: Windows, Linux, 32 or 64 bits).
 
 After that, you only need to untar the package and launch Eclipse. Is also useful add a shortcut to the Desktop or Panel for launching.
 ### Installing plugins
