@@ -15,3 +15,107 @@ The installation of plugins for VSCode has been simplified thanks to the integra
 VSCode brings integration by default, so it is not needed to configure anything extra after the installation. However, many plugins extend the functionalities of Git in VSCode in case the user misses some functionality.
 
 ### Debugging a program
+
+COnfiguring the debugger in VSCode requires to define two .json files (one to enable building Xmipp within the VSCode framework and the other to specify the executable to be debbuged among other options).
+
+The structure of the task.json file needed to build Xmipp is the following:
+
+```json
+{
+
+  "version": "2.0.0",
+
+    "command": "${env:HOME}/xmipp/xmipp",
+
+    "type": "shell",
+
+    "tasks": [
+
+        {
+
+            "label": "Xmipp Compile",
+
+            "group": "build",
+
+            "presentation": {
+
+                "reveal": "always"
+
+            },
+
+            "args": [
+
+                "compileAndInstall",
+
+                "12"
+
+            ],
+
+            "problemMatcher": []
+
+        }
+
+    ]
+
+}
+```
+
+Note that this file assumes that the path to Xmipp folder is at Home folder.
+
+In order to debug a given executable, the following launch.json is proposed:
+
+```json
+{
+
+    "version": "0.2.0",
+
+    "configurations": [
+
+        {
+
+            "name": "(gdb) Launch",
+
+            "type": "cppdbg",
+
+            "request": "launch",
+
+            "program": "${workspaceFolder}/Path/To/Executable",
+
+            "args": ["arguments_of_the_program"],
+
+            "stopAtEntry": false,
+
+            "cwd": "${workspaceFolder}",
+
+            "environment": [{"name": "LD_LIBRARY_PATH", "value": "Path/To/Scipion/software/lib:Path/To/Xmipp/build/lib:Path/To/Xmipp/build/bindings/python:"},
+                            {"name": "PYTHONPATH", "value": "Path/To/Xmipp/build/bindings/python:Path/To/Xmipp/build/pylib:"},
+                            {"name": "XMIPP_HOME", "value": "Path/To/Xmipp/build"},
+                            {"name": "XMIPP_NOSCIPION", "value": "True"},
+                            {"name": "XMIPP_SRC", "value": "Path/To/Xmipp/src"}],
+
+            "externalConsole": false,
+
+            "MIMode": "gdb",
+
+            "setupCommands": [
+
+                {
+
+                    "description": "Enable pretty-printing for gdb",
+
+                    "text": "-enable-pretty-printing",
+
+                    "ignoreFailures": true
+
+                }
+
+            ]
+
+        }
+
+    ]
+
+}
+```
+
+As before, the path to the executable provided asumes that the whole Xmipp has been opened in VSCode as the workspace folder. In most of the cases, the executable are located within the folder build/bin.
