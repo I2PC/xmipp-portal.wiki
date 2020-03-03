@@ -20,4 +20,21 @@ The first step is to specify to CLion where is the file used by Xmipp to build i
 
 ![Screenshot from 2020-03-03 13-14-02](https://user-images.githubusercontent.com/40200657/75775034-754df980-5d51-11ea-87ed-6bd85aa8358d.png)
 
-Once the tool needed to compile Xmipp inside CLion is configured, it will be needed to create a new run configuration to debug the executable of interest. The following image shows an example on how to set up the run configuration for Xmipp.
+Once the tool needed to compile Xmipp inside CLion is configured, it will be needed to create a new run configuration to debug the executable of interest. The following image shows the window to set up the run configuration.
+
+![Screenshot from 2020-03-03 13-23-18](https://user-images.githubusercontent.com/40200657/75779537-1771df80-5d5a-11ea-977e-b791e1c526ef.png)
+
+The parameters to be filled up are the following:
+* Target: Here we should select the build configuration created previously.
+* Executable: Path to the executable file (usually located in the folder build/bin).
+* Arguments: Inputs needed to call the executable
+* Environment variables: Here we should add the following variables:
+```
+LD_LIBRARY_PATH=Path/To/Scipion/software/lib:Path/To/Xmipp/build/lib:Path/To/Xmipp/build/bindings/python:
+PYTHONPATH=Path/To/Xmipp/build/bindings/python:Path/To/Xmipp/build/pylib:
+XMIPP_HOME=Path/To/Xmipp/build
+XMIPP_NOSCIPION=True
+XMIPP_SRC=Path/To/Xmipp/src
+```
+
+Once both, the build and the run configuration are ready, Xmipp can be compiled and debugged inside CLion.
