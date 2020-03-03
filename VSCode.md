@@ -47,7 +47,7 @@ The structure of the task.json file needed to build Xmipp is the following:
 
                 "compileAndInstall",
 
-                "12"
+                "Number_Processors"
 
             ],
 
