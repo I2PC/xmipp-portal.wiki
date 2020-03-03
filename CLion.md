@@ -25,11 +25,11 @@ Once the tool needed to compile Xmipp inside CLion is configured, it will be nee
 ![Screenshot from 2020-03-03 13-23-18](https://user-images.githubusercontent.com/40200657/75779537-1771df80-5d5a-11ea-977e-b791e1c526ef.png)
 
 The parameters to be filled up are the following:
-* Target: Here we should select the build configuration created previously.
-* Executable: Path to the executable file (usually located in the folder build/bin).
-* Arguments: Inputs needed to call the executable
-* Environment variables: Here we should add the following variables:
-```
+* **Target:** Here we should select the build configuration created previously.
+* **Executable:** Path to the executable file (usually located in the folder build/bin).
+* **Arguments:** Inputs needed to call the executable
+* **Environment** variables: Here we should add the following variables:
+```python
 LD_LIBRARY_PATH=Path/To/Scipion/software/lib:Path/To/Xmipp/build/lib:Path/To/Xmipp/build/bindings/python:
 PYTHONPATH=Path/To/Xmipp/build/bindings/python:Path/To/Xmipp/build/pylib:
 XMIPP_HOME=Path/To/Xmipp/build
