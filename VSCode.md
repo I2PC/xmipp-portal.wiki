@@ -16,7 +16,7 @@ VSCode brings integration by default, so it is not needed to configure anything 
 
 ### Debugging a program
 
-COnfiguring the debugger in VSCode requires to define two .json files (one to enable building Xmipp within the VSCode framework and the other to specify the executable to be debbuged among other options).
+COnfiguring the debugger in VSCode requires to define two .json files (one to enable building Xmipp within the VSCode framework and the other to specify the executable to be debuged among other options).
 
 The structure of the task.json file needed to build Xmipp is the following:
 
