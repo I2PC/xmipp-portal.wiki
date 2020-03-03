@@ -4,6 +4,8 @@ CLion is an C++ oriented IDE created by JetBrains that offer most of the capabil
 
 ## How to install
 
+CLion can be downloaded from the webpage of [JetBrains](https://www.jetbrains.com/es-es/clion/download/#section=linux) (CLion is not a free software, so a license must be aquire before using CLion). After following the instructions of the wizard, CLion should be appropiately installed in your machine. 
+
 ### Installing plugins
 
 ### Git
