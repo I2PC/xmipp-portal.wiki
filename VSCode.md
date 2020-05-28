@@ -25,7 +25,7 @@ The structure of the tasks.json file needed to build Xmipp is the following:
 
   "version": "2.0.0",
 
-    "command": "${env:HOME}/xmipp/xmipp",
+    "command": "${env:HOME}/scipion/xmipp-bundle/xmipp",
 
     "type": "shell",
 
