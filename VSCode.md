@@ -60,7 +60,7 @@ The structure of the tasks.json file needed to build Xmipp is the following:
 }
 ```
 
-Note that this file assumes that the path to Xmipp folder is at Home folder.
+Note that this file assumes that the path to Xmipp is within Scipion folder (usual case when Xmipp is installed during the Scipion3 installation).
 
 In order to debug a given executable, the following launch.json is proposed:
 
