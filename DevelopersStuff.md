@@ -1,7 +1,7 @@
 
  __Programming on Xmipp__
 
-*  [API Reference](http://xmipp.cnb.csic.es/documentation) Complete references to modules, classes and functions.
+*  [API Reference](https://fonsecareyna82.github.io/xmippApi/html/index.html) Complete references to modules, classes and functions.
 *  [[Emx]]: libraries for accesing emx files
 *  [[GuideLines]].
 * Learn how to use the Xmipp core classes:
