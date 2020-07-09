@@ -1,7 +1,9 @@
 
  __Programming on Xmipp__
 
-*  [API Reference](https://i2pc.github.io/xmippDoc/html/) Complete references to modules, classes and functions.
+*  [API C++ Reference](https://i2pc.github.io/xmippDoc/html/index.html) Complete references to modules, classes and functions.
+*  [API Java Reference](https://i2pc.github.io/xmippJavaDoc/html/index.html) Complete references to modules, classes and functions.
+*  [API Python Reference](https://i2pc.github.io/xmippPythonDoc/html/index.html) Complete references to modules, classes and functions.
 *  [[Emx]]: libraries for accesing emx files
 *  [[GuideLines]].
 * Learn how to use the Xmipp core classes:
