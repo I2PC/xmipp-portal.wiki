@@ -73,20 +73,23 @@ MDRow row;
 FOR_ALL_OBJECTS_IN_METADATA(md)
   md.getRow(row, __iter.objId);
   fillRow(row, __iter.objId);
-  md.addRowOpt(row);
+  result.addRowOpt(row);
 }
 ```
 
 **Compliant Solution**
 ```
 auto &md = getMetaData();
-auto result = MetaData();
 std::vector<MDRow> rows(md.size());
 FOR_ALL_OBJECTS_IN_METADATA(md)
   auto &r = rows.at(__iter.objIndex);
   md.getRow(r, __iter.objId);
   fillRow(r, __iter.objId);
 }
-md.addRows(rows);
+if (0 != rows.size()) {
+  const auto labels = rows.at(0).getLabels();
+  MetaData result(&labels);
+  result.addRows(rows);
+}
 
 ```
