@@ -1,10 +1,9 @@
 ## Overview
 
-Each time you work with values stored in `MetaData` instances, an SQLite database is accessed at the background.
-Let's have a look at few rules of thumb, which will ensure good performance of your code.
+Each time you work with values stored in `MetaData` instances, an SQLite database is accessed in the background. Let's have a look at a few rules of thumb, which will ensure the good performance of your code.
 
 ### Define columns at the construction time
-While columns can be added to each `MetaData` at any time, this operation is rather costly. SQLite also does not support addition of multiple columns at once. However, multiple columns can be defined at the time the table is created.
+While columns can be added to each MetaData at any time, this operation is rather costly. SQLite also does not support the addition of multiple columns at once. However, multiple columns can be defined at the time the table is created.
 
 **Noncompliant Code Example**
 ```
@@ -22,7 +21,7 @@ auto md = MetaData(labels);
 ```
 
 ### Add / insert / read entire row / column at once
-While columns and rows can be read / written one cell at the time, this would lead unnecessary calls to SQLite.
+While columns and rows can be read/written one cell at the time, this would lead to unnecessary calls to SQLite.
 
 **Noncompliant Code Example**
 ```
