@@ -26,4 +26,6 @@
 *  [[Git]] Review most used __git__ commands. You can also take a look at our [repository statistics](http://xmipp.cnb.csic.es/Downloads/GitStats/activity).
 *  [[DebuggingProfiling]] using [[DebuggingProfiling#Using_Valgrind_for_memory_check]], [[DebuggingProfiling#Profiling_with_GProf]], [[DebuggingProfiling#Profiling_with_Oprofiler]], [[DebuggingProfiling#Profiling_with_Zoom]] and [[DebuggingProfiling#Profiling_in_Python]]
 
+ __Best practices__
 
+*  [[MetaData---SQL-best-practices]] Best practices when dealing with Metadata
