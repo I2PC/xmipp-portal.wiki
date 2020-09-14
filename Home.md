@@ -1,5 +1,9 @@
 # Documentation
 
+## How to install
+
+Please visit https://github.com/I2PC/xmipp#xmipp to install Xmipp. Please, visit also the [Scipion's documentation](https://scipion-em.github.io/docs/docs/scipion-modes/how-to-install.html)
+
 ## More
 
 *  [[ListOfProgramsv31]] Review the list of _Programs_ and their descriptions.
