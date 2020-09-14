@@ -1,3 +1,7 @@
+__How to install__
+
+* Please visit the [Xmipp repository](https://github.com/I2PC/xmipp#xmipp) to install Xmipp. Please, visit also the [Scipion's documentation](https://scipion-em.github.io/docs/docs/scipion-modes/how-to-install.html)
+
 
  __Programming on Xmipp__
 
