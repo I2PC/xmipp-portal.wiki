@@ -19,7 +19,7 @@ The three rotations may be expressed as a single 3x3 matrix called Euler matrix
 
 <pre>
 r11 = cos(psi)cos(theta)cos(phi) - sin(psi)sin(phi)
-r12 = cos(psi)cos(theta)sin(phi) + sin(psi)__cos(phi)
+r12 = cos(psi)cos(theta)sin(phi) + sin(psi)cos(phi)
 r13 = -cos(psi)*sin(theta)
 
 r21 = -sin(psi)cos(theta)cos(phi) - cos(psi)sin(phi)
