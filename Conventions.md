@@ -15,16 +15,20 @@
 
 
 
-The three rotations may be expressed as a single 3x3 matriz called Euler matrix
+The three rotations may be expressed as a single 3x3 matrix called Euler matrix
 
 <pre>
-r11 = cos(psi) __cos(theta)__cos(phi)-sin(psi) __sin(phi)
-r12 = cos(psi)__cos(theta) __sin(phi)+sin(psi)__cos(phi)
+r11 = cos(psi)cos(theta)cos(phi) - sin(psi)sin(phi)
+r12 = cos(psi)cos(theta)sin(phi) + sin(psi)__cos(phi)
 r13 = -cos(psi)*sin(theta)
 
-r21 = -sin(psi) __cos(theta)__cos(phi)-cos(psi) __sin(phi) r22 = -sin(psi)__cos(theta) __sin(phi)+cos(psi)__cos(phi) r23 = sin(psi)*sin(theta)
+r21 = -sin(psi)cos(theta)cos(phi) - cos(psi)sin(phi)
+r22 = -sin(psi)cos(theta)sin(phi) + cos(psi)cos(phi)
+r23 = sin(psi)*sin(theta)
 
-r31 = sin(theta) __cos(phi) r32 = sin(theta)__sin(phi) r33 = cos(theta)
+r31 = sin(theta)cos(phi)
+r32 = sin(theta)sin(phi)
+r33 = cos(theta)
 
 where the first index refers to rows and the second to columns </pre>
 
