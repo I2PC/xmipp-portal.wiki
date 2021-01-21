@@ -15,4 +15,6 @@ Please visit the [Xmipp repository](https://github.com/I2PC/xmipp#xmipp) to inst
 *  [[ImageFormats]] All image formats supported by Xmipp
 *  [[FileFormats]]
 *  [[Conventions]]
-*  [Resolution of reconstructed volumes with Xmipp at the EMDB](Http://www.ebi.ac.uk/pdbe/emdb/statistics_mic_softResolutionOfReconstructedVolumesWithXmippAtTheEMDB)
+*  [Resolution of reconstructed volumes with Xmipp at the EMDB]
+*  [How to documented our code]
+(Http://www.ebi.ac.uk/pdbe/emdb/statistics_mic_softResolutionOfReconstructedVolumesWithXmippAtTheEMDB)
