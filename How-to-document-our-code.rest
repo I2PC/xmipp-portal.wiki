@@ -28,7 +28,7 @@ We document C++ code in two ways:
 Documentation MUST appear where a component is first declared
 ............................................................. 
 
-In general, this means documentation blocks will appear in header (.h) files rather than source (.cc) files. This keeps all the documentation with the API and avoids certain false alarms when Doxygen parses C++11 code.
+In general, this means documentation blocks will appear in header (.h) files rather than source (.cpp) files. This keeps all the documentation with the API and avoids certain false alarms when Doxygen parses C++11 code.
 
 Documentation MUST appear before the declaration it describes, and with the same indentation
 .............................................................................................
