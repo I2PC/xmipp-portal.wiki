@@ -16,5 +16,5 @@ Please visit the [Xmipp repository](https://github.com/I2PC/xmipp#xmipp) to inst
 *  [[FileFormats]]
 *  [[Conventions]]
 *  [Resolution of reconstructed volumes with Xmipp at the EMDB]
-*  [How to documented our code]
 (Http://www.ebi.ac.uk/pdbe/emdb/statistics_mic_softResolutionOfReconstructedVolumesWithXmippAtTheEMDB)
+*  [[How to documented our code]]
