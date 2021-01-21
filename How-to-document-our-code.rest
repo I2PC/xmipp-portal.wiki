@@ -25,6 +25,76 @@ We document C++ code in two ways:
    These comments are meant to be read only by developers reading and editing the source code.
 
 
+Documentation MUST appear where a component is first declared
+............................................................. 
+
+In general, this means documentation blocks will appear in header (.h) files rather than source (.cc) files. This keeps all the documentation with the API and avoids certain false alarms when Doxygen parses C++11 code.
+
+Documentation MUST appear before the declaration it describes, and with the same indentation
+.............................................................................................
+
+For example:
+
+.. code-block:: c++
+
+    /**
+     * Sum numbers in a vector.
+     *
+     * @param values Container whose values are summed.
+     * @return sum of `values`, or 0.0 if `values` is empty.
+    */
+    double sum(std::vector<double> & const values) {
+        ...
+    }
+
+Common Structure of Documentation Blocks
+........................................
+
+Template Parameters
+~~~~~~~~~~~~~~~~~~~
+A series of ``@tparam`` tags, usually one for each template parameter. Each tag should have a description following the parameter name. You do not usually need to document default values; Doxygen will provide the default automatically. If the description extends over multiple lines, each line after the first must be indented.
+
+Parameters should be listed in the same order as they appear in the class, function, or method signature.
+
+.. code-block:: c++
+
+    /**
+     * Storage for arbitrary data with log(N) lookup.
+     *
+     * ...
+     *
+     * @tparam T the type of data stored in the table
+     * @tparam ComparatorT callable defining a strict weak ordering for objects
+     *     of type `T`. Its `operator()` must accept two `T` and return `true`
+     *     if and only if the first argument comes before the second. It must
+     *     not throw exceptions.
+     */
+    template <typename T, typename ComparatorT = std::less<T>>
+    class LookupTable
+    {
+        ...
+    }
+
+Function/Method Parameters
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+A series of ``@param`` tags, usually one for each parameter. Each tag should have a description following the parameter name. You do not usually need to document default arguments; Doxygen will provide the default automatically. If the description extends over multiple lines, each line after the first must be indented.
+
+Parameters should be listed in the same order as they appear in the function or method signature. Make sure to keep the parameter list in sync with the actual parameters; Doxygen will issue a warning if they don’t match.
+
+``@param`` should be given with the ``[in]``, ``[out]``, or ``[in, out]`` tag if the function method contains any output parameters. The ``[in]`` tag is optional if all parameters are input, even if other functions or methods in the same class or package use output parameters.
+
+.. code-block:: c++
+
+    /**
+     * Compute mean and standard deviation for a collection of data.
+     *
+     * @param[out] mean the mean of `data`, or `NaN` if `data` is empty
+     * @param[out] stdDev the unbiased (sample) standard deviation, or `NaN`
+     *     if `data` contains fewer than 2 elements
+     * @param[in] data the data to analyze
+     */
+    void computeStatistics(double & mean, double & stdDev, std::vector<double> const & data);
+
 
 Documenting Python Code
 -----------------------
