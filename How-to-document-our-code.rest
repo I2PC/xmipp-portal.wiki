@@ -6,8 +6,11 @@
 
 On this page we will explain:
 
-   1. How to put comments in our code such that doxygen incorporates them in the documentation it generates.
-   2. Ways to structure the contents of a comment block such that the output looks good.
+1. How to put comments in our code such that doxygen incorporates them in the documentation it generates.
+2. Ways to structure the contents of a comment block such that the output looks good.
+
+
+.. contents:: Table of Contents
 
 
 Documenting C++ Code
@@ -29,6 +32,7 @@ Documenting Python Code
 For Python there is a standard way of documenting the code using so called documentation strings ("""). Such strings are stored in doc and can be retrieved at runtime. Doxygen will extract such comments and assume they have to be represented in a preformatted way.
 
 
+.. code-block:: python
       
       """@package docstring
          Documentation for this module.
