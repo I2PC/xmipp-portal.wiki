@@ -23,15 +23,12 @@ We document C++ code in two ways:
 
 
 
-
-
-
 Documenting Python Code
 -----------------------
 
 For Python there is a standard way of documenting the code using so called documentation strings ("""). Such strings are stored in doc and can be retrieved at runtime. Doxygen will extract such comments and assume they have to be represented in a preformatted way.
 
-::
+
       
       """@package docstring
          Documentation for this module.
