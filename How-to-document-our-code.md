@@ -39,12 +39,11 @@ For Python there is a standard way of documenting the code using so called docum
          More details.
       """
  
-      def func():
-      """Documentation for a function.
- 
-        More details.
-       """
-       pass
+     def func():
+         """Documentation for a function.
+            More details.
+         """
+         pass
  
      class PyClass:
          """Documentation for a class.
