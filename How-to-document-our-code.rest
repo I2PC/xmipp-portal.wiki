@@ -50,8 +50,8 @@ For example:
 Common Structure of Documentation Blocks
 ........................................
 
-The @defgroup and @ingroup Command
-~~~~~~~~~~~~~~~~~~~~~~
+The @defgroup and @ingroup command
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The ``@defgroup`` command is used to declare new groups or modules. Think “define group”. The syntax of this command is as follows:
 
@@ -182,8 +182,8 @@ An example:
 
 
 
-Classes and Type Aliases
-~~~~~~~~~~~~~~~~~~~~~~~~~
+Classes 
+~~~~~~~~
 Class documentation blocks are placed immediately before the class declaration, and serve to document the class as a whole rather than individual methods.
 
 An example:
