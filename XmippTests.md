@@ -141,3 +141,10 @@ Example of execution of the test _xmipp_test_matrix_ :
 When a unittest is generated, sometimes its result is very tied to the machine where it is generated (some mathematical results depends on the compiler, libraries that may differ). This may drive the test to a failure as long as the result in the testing machine could be a little different from the goldStandard machine. We recommend giving the test a little tolerance to avoid this false failures. The workflow after a test is generated is the following:
 
 1 A test is generated, the goldStandard is generated in the owner's machine.    1 The test is uploaded to the repository.    1 That night, tests will be passed on einstein, and results are sent to the sysadmins.    1 In case of failure sysadmins check with the owner whether or not it is a tolerance problem.    1 If it's just a tolerance problem, then goldStandard is regenerated on einstein and owner assume that a failure in that test in his machine doesn't mean a thing.    1 If it's not, then the owner takes the responsability of repairing the test
+
+## Setting the gold standard
+
+You may update the gold standard of the tests at the server by doing:
+<pre>
+bin/xmipp_sync_data update tests/data http://scipion.cnb.csic.es/downloads/scipion/data/tests xmipp_programs
+</pre>
