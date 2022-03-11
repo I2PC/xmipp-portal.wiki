@@ -8,9 +8,16 @@
 In Xmipp metadata information is transferred between programs using metadata files. Metadata files are handled by the metadata class. Metadata files uses the STAR (Self-defining Text Archiving and Retrieval) format. In a nutshell, the STAR format is a plain text format (i.e., human-readable) that defines tag-value pairs with few rules on the composition of the file: XMIPP metadata standard introduces several constrains to ease implementation.
 ##### Metadata File Example1: list of Images
 
-<sticky>   # XMIPP_STAR_1 * ########################################################################## # Comments go here. ##########################################################################
+# XMIPP_STAR_1 * 
+############################################# 
+# Comments go here.
+##############################################
+data_ctf 
+loop_
+  _image    
+mic001.mrc     
+mic002.mrc
 
-data_ctf loop_   _image    mic001.mrc     mic002.mrc </sticky>
 ##### Metadata File Example1: list of Images with CTF information
 
 <sticky>   # XMIPP_STAR_1 * ########################################################################## # Comments go here. ##########################################################################
