@@ -1,6 +1,6 @@
 
 
-## Python Binding (Text borrowed from http://www.tutorialspoint.com/python/python_further_extensions.htm)
+## Python Binding ([Text borrowed from here](http://www.tutorialspoint.com/python/python_further_extensions.htm)
 
 Any code that you write using any compiled language like C, C++ or Java can be integrated or imported into a Python script. This code is considered as an "extension". A Python extension module is nothing more than a normal C library. On Unix machines, writting extensions, usually requires installing a developer-specific package such as python2.5-dev.
 
